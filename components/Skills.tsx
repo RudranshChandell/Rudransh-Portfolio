@@ -1,8 +1,8 @@
 export default function Skills() {
     const skills = {
-        "Languages": ["Java (11/17)", "Python", "JavaScript", "SQL"],
-        "Backend & Systems": ["Spring Boot", "REST APIs", "Multithreading", "Concurrency", "Node.js", "JVM Internals"],
-        "Frontend & Databases": ["React.js", "Next.js", "PostgreSQL", "MySQL", "Firebase", "Firestore", "MongoDB"],
+        "Languages": ["Java (11/17)", "JavaScript", "SQL"],
+        "Backend & Systems": ["Spring Boot", "REST APIs", "Multithreading", "Concurrency", "JVM Internals"],
+        "Frontend & Databases": ["React.js", "Next.js", "PostgreSQL", "MySQL", "Firebase", "Firestore"],
         "Tools": ["Docker", "Git", "Maven", "Postman", "Linux", "GitHub Actions", "AWS (Basic)"]
     };
 
