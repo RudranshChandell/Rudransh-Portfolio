@@ -21,7 +21,7 @@ export default function Education() {
                             <p className="text-slate-600 text-sm mt-2"><span className="font-semibold">Relevant Coursework:</span> Data Structures, Algorithms, OS, DBMS, System Design, Computer Networks</p>
                         </div>
                         <div className="mt-4 md:mt-0 text-right">
-                            <p className="text-slate-600 font-mono text-sm">CGPA: 8.23 / 10.0</p>
+                            <p className="text-slate-600 font-mono text-sm">CGPA: 8.17 / 10.0</p>
                             <p className="text-slate-500 text-xs mt-1">2023 – 2027</p>
                         </div>
                     </div>
