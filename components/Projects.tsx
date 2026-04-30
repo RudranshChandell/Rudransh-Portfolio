@@ -19,7 +19,7 @@ export default function Projects() {
                 "Engineered a Next.js Middleware Proxy to mask backend endpoints, solving CORS challenges and securing sensitive API keys.",
                 "Established automated CI/CD pipelines using Docker multi-stage builds, reducing image size and ensuring zero-downtime deployments."
             ],
-            links: { github: "https://github.com/RudranshChandell/Radio-Base", demo: "https://radio-base-rouge.vercel.app/" }
+            links: { github: "https://github.com/RudranshChandell/Radio-Base", demo: "https://radio-base.vercel.app/" }
         },
         {
             title: "High Performance API Gateway",
