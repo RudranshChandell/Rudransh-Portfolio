@@ -5,7 +5,7 @@ export default function Education() {
     return (
         <section id="education" className="py-24 px-6 md:px-20 max-w-5xl mx-auto mb-20 relative z-10">
             <div className="flex items-center gap-4 mb-12">
-                <span className="text-xl font-mono text-[var(--accent)] font-bold">03.</span>
+                <span className="text-xl font-mono text-[var(--accent)] font-bold">04.</span>
                 <h2 className="text-3xl md:text-4xl font-bold text-slate-800 tracking-tight">Academic Background</h2>
                 <div className="h-[1px] bg-slate-200 flex-grow ml-4"></div>
             </div>
@@ -17,12 +17,12 @@ export default function Education() {
                     <div className="relative bg-white p-6 rounded-lg border border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center shadow-sm">
                         <div>
                             <h3 className="text-xl font-bold text-slate-800">B.Tech in Information Technology</h3>
-                            <p className="text-[var(--accent)] font-semibold text-sm mt-1">Noida Institute of Engineering and Technology</p>
-                            <p className="text-slate-600 text-sm mt-2"><span className="font-semibold">Relevant Coursework:</span> Data Structures, Algorithms, OS, DBMS, System Design, Computer Networks</p>
+                            <p className="text-[var(--accent)] font-semibold text-sm mt-1">Noida Institute of Engineering and Technology (NIET)</p>
+                            <p className="text-slate-600 text-sm mt-2"><span className="font-semibold">Relevant Coursework:</span> Data Structures & Algorithms, Systems Design, Probability & Statistics, OOP, Operating Systems, DBMS, Networks</p>
                         </div>
                         <div className="mt-4 md:mt-0 text-right">
-                            <p className="text-slate-600 font-mono text-sm">CGPA: 8.17 / 10.0</p>
-                            <p className="text-slate-500 text-xs mt-1">2023 – 2027</p>
+                            <p className="text-slate-800 font-mono text-base font-bold bg-emerald-50 text-[var(--accent)] px-3 py-1 rounded border border-emerald-100 inline-block">CGPA: 8.20 / 10.0</p>
+                            <p className="text-slate-500 text-xs mt-1 font-mono">Expected Graduation: 2027</p>
                         </div>
                     </div>
                 </div>
@@ -30,24 +30,28 @@ export default function Education() {
                 {/* Certifications & CTA */}
                 <div className="grid grid-cols-1 gap-6">
                     <div className="bg-white p-6 rounded-lg border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all">
-                        <span className="text-xs font-bold text-[var(--accent)] mb-3 block tracking-wider">CERTIFICATIONS & ACHIEVEMENTS</span>
+                        <span className="text-xs font-bold text-[var(--accent)] mb-3 block tracking-wider">CERTIFICATIONS & PROFESSIONAL TRAINING</span>
                         <ul className="space-y-3">
                             <li className="flex items-start gap-3 text-sm text-slate-700">
                                 <span className="text-[var(--accent)] mt-1">▹</span>
-                                <span>Solved <span className="font-semibold text-slate-900">400+ DSA problems</span> across LeetCode and GFG.</span>
+                                <span><span className="font-semibold text-slate-900">Data Structures & Algorithms using Java</span> – NPTEL Certification (IIT Kharagpur, Cert. No. NPTEL24CS96S351300768).</span>
                             </li>
                             <li className="flex items-start gap-3 text-sm text-slate-700">
                                 <span className="text-[var(--accent)] mt-1">▹</span>
-                                <span><span className="font-semibold text-slate-900">DSA in Java (NPTEL)</span> – Elite Certification.</span>
+                                <span><span className="font-semibold text-slate-900">Java Developer Roadmap</span> (Java, OOP, Spring Boot) – ProPeers Certification.</span>
                             </li>
                             <li className="flex items-start gap-3 text-sm text-slate-700">
                                 <span className="text-[var(--accent)] mt-1">▹</span>
-                                <span><span className="font-semibold text-slate-900">Software Engineering Job Simulation</span> (J.P. Morgan Chase via Forage).</span>
+                                <span><span className="font-semibold text-slate-900">Java Programming & Database SQL</span> – Infosys Springboard Certifications.</span>
+                            </li>
+                            <li className="flex items-start gap-3 text-sm text-slate-700">
+                                <span className="text-[var(--accent)] mt-1">▹</span>
+                                <span><span className="font-semibold text-slate-900">Full-Stack Web Development Bootcamp</span> – Udemy (61.5 hrs, Dr. Angela Yu).</span>
                             </li>
                         </ul>
                     </div>
 
-                    <Link href="https://github.com/RudranshChandell/LeetCode-Solution" target="_blank" className="block w-full bg-white p-6 rounded-lg border border-slate-200 hover:border-[var(--accent)] hover:shadow-lg hover:shadow-emerald-500/10 transition-all group cursor-pointer">
+                    <Link href="https://github.com/RudranshChandell/LeetCode-Solution" target="_blank" rel="noopener noreferrer" className="block w-full bg-white p-6 rounded-lg border border-slate-200 hover:border-[var(--accent)] hover:shadow-lg hover:shadow-emerald-500/10 transition-all group cursor-pointer">
                         <span className="text-xs font-bold text-[var(--accent)] mb-2 block tracking-wider">PROBLEM SOLVING</span>
                         <div className="flex items-center justify-between">
                             <h3 className="text-lg font-bold text-slate-800 mb-2 group-hover:text-[var(--accent)] transition-colors">LeetCode Solutions</h3>

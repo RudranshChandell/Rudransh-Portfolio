@@ -59,7 +59,7 @@ export default function Projects() {
     return (
         <section id="projects" className="py-24 px-6 md:px-20 max-w-7xl mx-auto relative z-10">
             <div className="flex items-center gap-4 mb-12">
-                <span className="text-xl font-mono text-[var(--accent)] font-bold">02.</span>
+                <span className="text-xl font-mono text-[var(--accent)] font-bold">03.</span>
                 <h2 className="text-3xl md:text-4xl font-bold text-slate-800 tracking-tight">Select Projects</h2>
                 <div className="h-[1px] bg-slate-200 flex-grow ml-4"></div>
             </div>

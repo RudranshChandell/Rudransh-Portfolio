@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 
 const navLinks = [
     { label: "Skills", href: "#skills" },
+    { label: "Experience & Research", href: "#experience" },
     { label: "Projects", href: "#projects" },
     { label: "Education", href: "#education" },
 ];
@@ -43,6 +44,8 @@ export default function Navbar() {
                     ))}
                     <Link
                         href="https://mail.google.com/mail/?view=cm&fs=1&to=rudransh.anshusingh@gmail.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="text-sm px-4 py-2 border border-[var(--accent)] text-[var(--accent)] rounded-lg hover:bg-emerald-50 transition-all font-medium"
                     >
                         Contact
