@@ -51,11 +51,14 @@ export default function Hero() {
                         <FaEnvelope size={28} />
                     </Link>
 
-                    <Link href="https://github.com/RudranshChandell?tab=repositories">
+                    <Link href="https://github.com/RudranshChandell?tab=repositories" target="_blank" rel="noopener noreferrer">
                         <button className="ml-4 px-6 py-3 bg-[var(--accent)] text-white font-semibold rounded shadow-lg shadow-emerald-500/30 hover:bg-emerald-700 transition-all">
                             View Work
                         </button>
                     </Link>
+                    <a href="/certificates/Rudransh_Chandel_Resume.pdf" target="_blank" rel="noopener noreferrer" className="ml-4 px-6 py-3 border border-[var(--accent)] text-[var(--accent)] font-semibold rounded hover:bg-emerald-50 transition-all">
+                        Resume
+                    </a>
                 </div>
             </div>
 

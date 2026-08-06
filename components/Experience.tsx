@@ -63,6 +63,26 @@ export default function Experience() {
                         <div className="bg-white p-6 rounded-lg border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all space-y-3">
                             <div className="flex justify-between items-start flex-wrap gap-2">
                                 <div>
+                                    <h4 className="text-lg font-bold text-slate-800">MyAnatomy (NIET NCET Industry Program)</h4>
+                                    <p className="text-sm font-semibold text-[var(--accent)]">Backend Engineer</p>
+                                </div>
+                                <span className="text-xs font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded">Jan 2026 – Present</span>
+                            </div>
+                            <ul className="space-y-2 text-sm text-slate-600">
+                                <li className="flex items-start gap-2">
+                                    <span className="text-[var(--accent)] font-bold">▹</span>
+                                    <span>Engineering scalable backend modules and services from scratch for the flagship <strong>GrowGenie</strong> product.</span>
+                                </li>
+                                <li className="flex items-start gap-2">
+                                    <span className="text-[var(--accent)] font-bold">▹</span>
+                                    <span>Developing high-performance, reusable data flow architectures to support low-latency system operations and high concurrent user demands.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div className="bg-white p-6 rounded-lg border border-slate-200 hover:border-slate-300 hover:shadow-md transition-all space-y-3">
+                            <div className="flex justify-between items-start flex-wrap gap-2">
+                                <div>
                                     <h4 className="text-lg font-bold text-slate-800">JPMorgan Chase & Co.</h4>
                                     <p className="text-sm font-semibold text-[var(--accent)]">Software Engineering Virtual Experience</p>
                                 </div>

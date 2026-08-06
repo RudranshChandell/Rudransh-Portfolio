@@ -34,6 +34,14 @@ export default function Education() {
                         <ul className="space-y-3">
                             <li className="flex items-start gap-3 text-sm text-slate-700">
                                 <span className="text-[var(--accent)] mt-1">▹</span>
+                                <span><span className="font-semibold text-slate-900">Data Streaming Engineer Foundations</span> – Confluent Certification (July 2026, Cert. No. 190194030) (<a href="/certificates/Kafka_Certificate_Confluent.pdf" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline font-medium">View Certificate</a>).</span>
+                            </li>
+                            <li className="flex items-start gap-3 text-sm text-slate-700">
+                                <span className="text-[var(--accent)] mt-1">▹</span>
+                                <span><span className="font-semibold text-slate-900">SDE (Java) NIET College Industry Program</span> – NCET Plus Certificate of Recognition (August 2026, Grade A+, Score: 77.05%, Cert. ID: 1e823c2e-26af-4a70-8090-762bb572f7b7) (<a href="/certificates/NCET_Certificate.pdf" target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline font-medium">View Certificate</a>).</span>
+                            </li>
+                            <li className="flex items-start gap-3 text-sm text-slate-700">
+                                <span className="text-[var(--accent)] mt-1">▹</span>
                                 <span><span className="font-semibold text-slate-900">Data Structures & Algorithms using Java</span> – NPTEL Certification (IIT Kharagpur, Cert. No. NPTEL24CS96S351300768).</span>
                             </li>
                             <li className="flex items-start gap-3 text-sm text-slate-700">

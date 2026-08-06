@@ -22,6 +22,30 @@ export default function Projects() {
             links: { github: "https://github.com/RudranshChandell/Radio-Base", demo: "https://radio-base.vercel.app/" }
         },
         {
+            title: "ChaosShield",
+            tech: ["Spring Boot", "Apache Kafka", "Redis", "Ollama", "Docker"],
+            description: "Autonomous self-healing security pipeline and threat detection system.",
+            achievements: [
+                "Engineered a real-time event-driven threat detection pipeline using Apache Kafka, monitoring web traffic and identifying attack patterns (like XSS/SQLi) in under 15ms.",
+                "Implemented semantic threat search utilizing Redis Stack's KNN vector search (FT.SEARCH) and Llama/nomic-embed-text embeddings to map threat profiles in constant time.",
+                "Developed an AI-powered auto-remediation service that dynamically generates Spring Security patch filters and applies hotfixes directly to disk in under 1.2 seconds of intrusion detection.",
+                "Integrated GitHub API client to automatically create security patch Pull Requests and track code-level vulnerabilities dynamically."
+            ],
+            links: { github: "https://github.com/RudranshChandell/ChaosShield" }
+        },
+        {
+            title: "Kaarigar Marketplace",
+            tech: ["React 19", "Spring Boot", "MySQL", "WebSockets", "Leaflet", "Tailwind CSS"],
+            description: "Full-stack service provider marketplace bridging local clients and verified artisans.",
+            achievements: [
+                "Architected a bi-directional messaging network using WebSockets (STOMP over SockJS) to support real-time chat between customers and service providers.",
+                "Designed interactive geographical service matching using Leaflet Maps API and Marker Clustering to display verified local service listings dynamically.",
+                "Constructed a secure KYC document verification workflow for admin portal onboarding, combined with analytical charts (Recharts) to track platform metrics.",
+                "Integrated browser-native voice search using React Speech Recognition and a PDF invoice generator using jsPDF to maximize user accessibility."
+            ],
+            links: { github: "https://github.com/RudranshChandell/Kaarigar" }
+        },
+        {
             title: "High Performance API Gateway",
             tech: ["Java 17", "Native APIs"],
             description: "Zero-dependency API Gateway for Layer 7 traffic control.",
