@@ -1,136 +1,455 @@
-import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+"use client";
 
-interface Project {
-    title: string;
-    tech: string[];
-    description: string;
-    achievements: string[];
-    links?: { github?: string; demo?: string };
-}
+import { useEffect, useState } from "react";
+import {
+  FaCheckCircle,
+  FaChevronRight,
+  FaExternalLinkAlt,
+  FaGithub,
+  FaLayerGroup,
+  FaTimes,
+} from "react-icons/fa";
+import {
+  PROJECT_CATEGORIES,
+  ProjectCategory,
+  ProjectItem,
+  PROJECTS,
+} from "@/lib/projects";
+import GlassCard from "./GlassCard";
+import ProjectGraphic from "./ProjectGraphic";
+import Reveal from "./Reveal";
+
+const priorityBadge: Record<ProjectItem["priority"], string> = {
+  Flagship:
+    "border-emerald-400/40 bg-emerald-500/15 text-emerald-200",
+  High: "border-sky-400/35 bg-sky-500/15 text-sky-200",
+  Medium: "border-white/15 bg-white/[0.07] text-slate-300",
+  "Architecture Study":
+    "border-amber-400/35 bg-amber-500/12 text-amber-200",
+};
 
 export default function Projects() {
-    const projects: Project[] = [
-        {
-            title: "Radio-Base Nexus",
-            tech: ["Spring Boot", "Next.js", "Docker"],
-            description: "Satellite Intelligence Platform processing real-time telemetry.",
-            achievements: [
-                "Architected a decoupled system using Spring Boot 3.2 to process real-time N2YO telemetry, normalizing chaotic orbital data into structured DTOs.",
-                "Engineered a Next.js Middleware Proxy to mask backend endpoints, solving CORS challenges and securing sensitive API keys.",
-                "Established automated CI/CD pipelines using Docker multi-stage builds, reducing image size and ensuring zero-downtime deployments."
-            ],
-            links: { github: "https://github.com/RudranshChandell/Radio-Base", demo: "https://radio-base.vercel.app/" }
-        },
-        {
-            title: "ChaosShield",
-            tech: ["Spring Boot", "Apache Kafka", "Redis", "Ollama", "Docker"],
-            description: "Autonomous self-healing security pipeline and threat detection system.",
-            achievements: [
-                "Engineered a real-time event-driven threat detection pipeline using Apache Kafka, monitoring web traffic and identifying attack patterns (like XSS/SQLi) in under 15ms.",
-                "Implemented semantic threat search utilizing Redis Stack's KNN vector search (FT.SEARCH) and Llama/nomic-embed-text embeddings to map threat profiles in constant time.",
-                "Developed an AI-powered auto-remediation service that dynamically generates Spring Security patch filters and applies hotfixes directly to disk in under 1.2 seconds of intrusion detection.",
-                "Integrated GitHub API client to automatically create security patch Pull Requests and track code-level vulnerabilities dynamically."
-            ],
-            links: { github: "https://github.com/RudranshChandell/ChaosShield" }
-        },
-        {
-            title: "Kaarigar Marketplace",
-            tech: ["React 19", "Spring Boot", "MySQL", "WebSockets", "Leaflet", "Tailwind CSS"],
-            description: "Full-stack service provider marketplace bridging local clients and verified artisans.",
-            achievements: [
-                "Architected a bi-directional messaging network using WebSockets (STOMP over SockJS) to support real-time chat between customers and service providers.",
-                "Designed interactive geographical service matching using Leaflet Maps API and Marker Clustering to display verified local service listings dynamically.",
-                "Constructed a secure KYC document verification workflow for admin portal onboarding, combined with analytical charts (Recharts) to track platform metrics.",
-                "Integrated browser-native voice search using React Speech Recognition and a PDF invoice generator using jsPDF to maximize user accessibility."
-            ],
-            links: { github: "https://github.com/RudranshChandell/Kaarigar" }
-        },
-        {
-            title: "High Performance API Gateway",
-            tech: ["Java 17", "Native APIs"],
-            description: "Zero-dependency API Gateway for Layer 7 traffic control.",
-            achievements: [
-                "Architected a zero-dependency API Gateway using native Java 17 APIs, implementing a Token Bucket algorithm for traffic control.",
-                "Mitigated thread exhaustion in a synchronous blocking I/O model by implementing a Cache-Aside pattern, serving read-heavy requests in O(1) time.",
-                "Designed IP-based request sharding using ConcurrentHashMap to isolate abusive traffic and maintain system stability during spikes."
-            ],
-            links: { github: "https://github.com/RudranshChandell/Api-Gateway" }
-        },
-        {
-            title: "Public Transport Tracking Platform",
-            tech: ["Next.js", "Firebase", "Mapbox"],
-            description: "Real-time transport tracking system optimized for cost efficiency.",
-            achievements: [
-                "Developed a Split-Collection Architecture to decouple high-frequency GPS updates (1Hz) from static route metadata, reducing Firestore read costs by 95%.",
-                "Engineered a Distributed GPS Mesh failover system to triangulate vehicle locations via crowdsourced user telemetry.",
-                "Optimized client-side performance by offloading route geometry calculations to the browser, ensuring flat server CPU usage."
-            ],
-            links: { github: "https://github.com/Shivamy45/Public-Transport" }
-        },
-        {
-            title: "Waste2Plate",
-            tech: ["Next.js", "Firebase", "Google Maps API"],
-            description: "Food redistribution platform with atomic consistency.",
-            achievements: [
-                "Implemented Atomic Firestore Transactions to eliminate race conditions in food-claim logic, ensuring strict data consistency.",
-                "Optimized Google Maps API overhead by 90% through the implementation of Haversine linear filtering for initial feed rendering.",
-                "Engineered role-based authentication and automated background cleanup services for expired listings using Firebase Cloud Functions."
-            ],
-            links: { github: "https://github.com/RudranshChandell/Waste2Plate", demo: "https://waste2-plate-b8jr.vercel.app/" }
-        }
-    ];
+  const [category, setCategory] = useState<ProjectCategory>("All");
+  const [selected, setSelected] = useState<ProjectItem | null>(null);
 
-    return (
-        <section id="projects" className="py-24 px-6 md:px-20 max-w-7xl mx-auto relative z-10">
-            <div className="flex items-center gap-4 mb-12">
-                <span className="text-xl font-mono text-[var(--accent)] font-bold">03.</span>
-                <h2 className="text-3xl md:text-4xl font-bold text-slate-800 tracking-tight">Select Projects</h2>
-                <div className="h-[1px] bg-slate-200 flex-grow ml-4"></div>
-            </div>
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    if (selected) {
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", onKey);
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [selected]);
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {projects.map((project, index) => (
-                    <div key={index} className="bg-white p-8 rounded-lg border border-slate-200 hover:border-[var(--accent)] hover:shadow-xl hover:shadow-slate-200 transition-all duration-300 group hover:-translate-y-1">
-                        <div className="flex justify-between items-start mb-4">
-                            <h3 className="text-2xl font-bold text-slate-800 group-hover:text-[var(--accent)] transition-colors">{project.title}</h3>
-                            <div className="flex gap-3 text-slate-400">
-                                {project.links?.github && (
-                                    <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors">
-                                        <FaGithub size={20} />
-                                    </a>
-                                )}
-                                {project.links?.demo && (
-                                    <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900 transition-colors">
-                                        <FaExternalLinkAlt size={18} />
-                                    </a>
-                                )}
-                            </div>
-                        </div>
+  const filtered =
+    category === "All"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.categories.includes(category));
 
-                        <p className="text-slate-600 mb-6 text-sm leading-relaxed">
-                            {project.description}
-                        </p>
+  const featuredItems =
+    category === "All" ? filtered.filter((p) => p.featured) : [];
+  const regularItems =
+    category === "All" ? filtered.filter((p) => !p.featured) : filtered;
 
-                        <div className="bg-slate-50 p-5 rounded border-l-4 border-[var(--accent)] mb-6">
-                            <ul className="list-disc list-outside ml-4 space-y-2">
-                                {project.achievements.map((achievement, i) => (
-                                    <li key={i} className="text-slate-700 text-sm leading-relaxed">
-                                        {achievement}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+  return (
+    <section
+      id="projects"
+      className="relative z-10 mx-auto max-w-6xl px-6 md:px-10 py-20"
+    >
+      <Reveal>
+        <div className="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <span className="section-kicker">02 // Portfolio</span>
+            <h2 className="mt-2 text-3xl md:text-4xl font-bold tracking-tight text-white">
+              Engineering Showcase
+            </h2>
+            <p className="mt-2 max-w-xl text-sm text-slate-400 leading-relaxed">
+              8 repositories verified directly from source code — spanning
+              distributed systems, Kafka security pipelines, full-stack
+              marketplaces, and CI/CD automation.
+            </p>
+          </div>
 
-                        <div className="flex flex-wrap gap-2 mt-auto">
-                            {project.tech.map(t => (
-                                <span key={t} className="text-xs font-mono text-[var(--accent)] bg-emerald-50 border border-emerald-100 px-2 py-1 rounded font-medium">
-                                    {t}
-                                </span>
-                            ))}
-                        </div>
+          {/* Glass filter pill strip */}
+          <div className="flex flex-wrap gap-1.5 rounded-2xl border border-white/[0.09] bg-slate-950/50 p-1.5 backdrop-blur-xl">
+            {PROJECT_CATEGORIES.map((cat) => {
+              const active = category === cat;
+              const count =
+                cat === "All"
+                  ? PROJECTS.length
+                  : PROJECTS.filter((p) => p.categories.includes(cat)).length;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setCategory(cat)}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-all ${
+                    active
+                      ? "bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 shadow-sm"
+                      : "text-slate-400 hover:text-slate-100 hover:bg-white/[0.05] border border-transparent"
+                  }`}
+                >
+                  {cat}
+                  <span className="ml-1.5 font-mono text-[10px] opacity-65">
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </Reveal>
+
+      {/* Flagship spotlight row (when showing All) */}
+      {featuredItems.length > 0 && (
+        <div className="mb-7 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {featuredItems.map((project, idx) => (
+            <Reveal key={project.id} delayMs={idx * 90}>
+              <GlassCard className="flex h-full flex-col p-6 md:p-7 hover:-translate-y-1">
+                {/* Graphic preview */}
+                <div className="mb-5">
+                  <ProjectGraphic id={project.id} tall />
+                </div>
+
+                {/* Title & badges */}
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${priorityBadge[project.priority]}`}
+                      >
+                        {project.priority}
+                      </span>
+                      {project.demo && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-emerald-200">
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                          Live Deployed
+                        </span>
+                      )}
                     </div>
+                    <h3 className="text-2xl font-bold tracking-tight text-white">
+                      {project.title}
+                    </h3>
+                    <p className="mt-0.5 text-xs font-mono text-emerald-300/90">
+                      {project.subtitle}
+                    </p>
+                  </div>
+                </div>
+
+                <p className="mt-3 text-sm text-slate-300 leading-relaxed">
+                  {project.tagline}
+                </p>
+
+                {/* Verified Metrics strip */}
+                <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {project.metrics.map((m) => (
+                    <div
+                      key={m.label}
+                      className="rounded-xl border border-white/[0.07] bg-white/[0.03] px-2.5 py-2 text-center"
+                    >
+                      <div className="font-mono text-xs font-bold text-white">
+                        {m.value}
+                      </div>
+                      <div className="mt-0.5 text-[10px] text-slate-400 leading-tight">
+                        {m.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Tech pills */}
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {project.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-slate-300"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Actions */}
+                <div className="mt-auto pt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07]">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-shimmer inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-4 py-2 text-xs font-semibold text-slate-950 shadow-md shadow-emerald-500/20 hover:brightness-110 transition-all"
+                      >
+                        <FaExternalLinkAlt size={11} />
+                        Live Demo
+                      </a>
+                    )}
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-medium text-slate-100 hover:border-emerald-400/40 hover:bg-white/[0.1] transition-all"
+                    >
+                      <FaGithub size={13} />
+                      Source
+                    </a>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelected(project)}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300 hover:text-emerald-200 transition-colors"
+                  >
+                    Architecture
+                    <FaChevronRight size={10} />
+                  </button>
+                </div>
+              </GlassCard>
+            </Reveal>
+          ))}
+        </div>
+      )}
+
+      {/* Remaining project grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {regularItems.map((project, idx) => (
+          <Reveal key={project.id} delayMs={idx * 55}>
+            <GlassCard className="flex h-full flex-col p-5 hover:-translate-y-1">
+              <div className="mb-4">
+                <ProjectGraphic id={project.id} />
+              </div>
+
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span
+                  className={`rounded-full border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${priorityBadge[project.priority]}`}
+                >
+                  {project.priority}
+                </span>
+                <div className="flex items-center gap-2 text-slate-400">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} GitHub`}
+                    className="hover:text-white transition-colors"
+                  >
+                    <FaGithub size={16} />
+                  </a>
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.title} Live Demo`}
+                      className="text-emerald-300 hover:text-emerald-200 transition-colors"
+                    >
+                      <FaExternalLinkAlt size={13} />
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <h3 className="text-lg font-bold tracking-tight text-white">
+                {project.title}
+              </h3>
+              <p className="mt-0.5 text-[11px] font-mono text-sky-300/85">
+                {project.subtitle}
+              </p>
+              <p className="mt-2.5 text-xs text-slate-300 leading-relaxed line-clamp-3">
+                {project.tagline}
+              </p>
+
+              {/* Compact tech pills */}
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {project.tech.slice(0, 5).map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-md border border-white/[0.08] bg-white/[0.035] px-2 py-0.5 font-mono text-[10px] text-slate-300"
+                  >
+                    {t}
+                  </span>
                 ))}
+                {project.tech.length > 5 && (
+                  <span className="rounded-md border border-white/[0.08] px-2 py-0.5 font-mono text-[10px] text-slate-400">
+                    +{project.tech.length - 5}
+                  </span>
+                )}
+              </div>
+
+              <div className="mt-auto pt-4 flex items-center justify-between gap-2 border-t border-white/[0.07]">
+                <button
+                  type="button"
+                  onClick={() => setSelected(project)}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-300 hover:text-emerald-200 transition-colors"
+                >
+                  Deep Dive
+                  <FaChevronRight size={10} />
+                </button>
+                {project.demo ? (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] text-emerald-200 hover:bg-emerald-500/20 transition-colors"
+                  >
+                    Live
+                    <FaExternalLinkAlt size={9} />
+                  </a>
+                ) : (
+                  <span className="font-mono text-[10px] text-slate-500">
+                    Repo Only
+                  </span>
+                )}
+              </div>
+            </GlassCard>
+          </Reveal>
+        ))}
+      </div>
+
+      {/* Frosted glass case-study modal */}
+      {selected && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 md:p-6 bg-slate-950/75 backdrop-blur-md"
+          onClick={() => setSelected(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${selected.title} details`}
+        >
+          <div
+            className="animate-modal-in glass-panel max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-3xl p-6 md:p-8 border border-white/15 shadow-2xl shadow-black/90"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 mb-5">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span
+                    className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${priorityBadge[selected.priority]}`}
+                  >
+                    {selected.priority}
+                  </span>
+                  {selected.note && (
+                    <span className="text-[11px] font-mono text-slate-400">
+                      {selected.note}
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
+                  {selected.title}
+                </h3>
+                <p className="mt-0.5 font-mono text-xs text-emerald-300">
+                  {selected.subtitle}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                aria-label="Close modal"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-slate-300 hover:bg-white/[0.12] hover:text-white transition-colors"
+              >
+                <FaTimes size={15} />
+              </button>
             </div>
-        </section>
-    );
+
+            <ProjectGraphic id={selected.id} tall />
+
+            <p className="mt-5 text-sm text-slate-300 leading-relaxed">
+              {selected.tagline}
+            </p>
+
+            {/* Architecture flow strip */}
+            <div className="mt-5 flex flex-wrap items-center gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-3.5">
+              <FaLayerGroup className="text-sky-300 mr-1" size={13} />
+              {selected.architecture.map((step, i) => (
+                <div key={step} className="flex items-center gap-2">
+                  <span className="rounded-lg border border-white/10 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-200">
+                    {step}
+                  </span>
+                  {i < selected.architecture.length - 1 && (
+                    <span className="text-emerald-400/70 font-mono text-xs">
+                      →
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Verified metrics */}
+            <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {selected.metrics.map((m) => (
+                <div
+                  key={m.label}
+                  className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-3 text-center"
+                >
+                  <div className="font-mono text-sm font-bold text-emerald-300">
+                    {m.value}
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-slate-400">
+                    {m.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Highlights */}
+            <div className="mt-6 space-y-2.5">
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                Verified Engineering Highlights
+              </h4>
+              {selected.highlights.map((h) => (
+                <div key={h} className="flex items-start gap-2.5 text-sm text-slate-200 leading-relaxed">
+                  <FaCheckCircle
+                    className="mt-1 shrink-0 text-emerald-400"
+                    size={13}
+                  />
+                  <span>{h}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Tech */}
+            <div className="mt-6 flex flex-wrap gap-1.5">
+              {selected.tech.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-md border border-white/[0.09] bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-slate-300"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            {/* Modal footer links */}
+            <div className="mt-7 pt-5 border-t border-white/[0.09] flex flex-wrap items-center gap-3">
+              {selected.demo && (
+                <a
+                  href={selected.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-shimmer inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:brightness-110 transition-all"
+                >
+                  <FaExternalLinkAlt size={12} />
+                  Open Live Demo
+                </a>
+              )}
+              <a
+                href={selected.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-5 py-2.5 text-sm font-medium text-white hover:border-emerald-400/40 hover:bg-white/[0.1] transition-all"
+              >
+                <FaGithub size={15} />
+                View GitHub Repository
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
 }

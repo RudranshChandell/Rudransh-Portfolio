@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Rudransh Chandel | Backend Software Engineer",
-  description: "Portfolio of Rudransh Chandel - Architecting Scalable Systems & High-Performance APIs",
+  title: "Rudransh Chandel | Backend & Distributed Systems Engineer",
+  description:
+    "Portfolio of Rudransh Chandel — Java/Spring Boot, Python/FastAPI, Apache Kafka, PostgreSQL, Redis, and Applied AI Security engineering.",
 };
 
 export default function RootLayout({
@@ -23,9 +24,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#05080f] text-slate-100 selection:bg-emerald-500/30 selection:text-emerald-200`}
       >
         {children}
       </body>
