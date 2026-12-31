@@ -235,7 +235,7 @@ export const PROJECTS: ProjectItem[] = [
       "Multi-Stage Docker",
     ],
     github: "https://github.com/RudranshChandell/Radio-Base",
-    demo: "https://radio-base-rouge.vercel.app/",
+    demo: "https://radio-base.vercel.app/",
   },
   {
     id: "waste2plate",
