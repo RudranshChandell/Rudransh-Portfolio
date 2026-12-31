@@ -77,7 +77,7 @@ const skillGroups = [
       "Docker Compose Healthchecks",
       "GitHub Actions CI/CD",
       "pytest / pytest-asyncio (27)",
-      "JUnit 5 & Mockito (12)",
+      "JUnit 5 & Mockito (22)",
       "Render, Fly.io & Vercel",
     ],
   },

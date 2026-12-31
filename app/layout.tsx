@@ -13,9 +13,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://rudransh-portfolio-one.vercel.app"),
   title: "Rudransh Chandel | Backend & Distributed Systems Engineer",
   description:
     "Portfolio of Rudransh Chandel — Java/Spring Boot, Python/FastAPI, Apache Kafka, PostgreSQL, Redis, and Applied AI Security engineering.",
+  openGraph: {
+    title: "Rudransh Chandel | Backend & Distributed Systems Engineer",
+    description:
+      "Portfolio of Rudransh Chandel — Java/Spring Boot, Python/FastAPI, Apache Kafka, PostgreSQL, Redis, and Applied AI Security engineering.",
+    url: "https://rudransh-portfolio-one.vercel.app",
+    siteName: "Rudransh Chandel",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

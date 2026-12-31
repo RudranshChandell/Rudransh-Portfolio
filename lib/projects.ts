@@ -104,7 +104,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: "JPA Entities", value: "8" },
       { label: "REST Controllers", value: "14" },
-      { label: "JUnit Tests", value: "11" },
+      { label: "JUnit Tests", value: "10" },
       { label: "Kafka Mode", value: "KRaft 3.8" },
     ],
     highlights: [
@@ -219,7 +219,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     metrics: [
       { label: "Status", value: "Live" },
-      { label: "Category", value: "AMSAT 18" },
+      { label: "JUnit Tests", value: "10" },
       { label: "Container", value: "Multi-Stage" },
       { label: "Deploy", value: "Render+Vercel" },
     ],
@@ -319,7 +319,7 @@ export const PROJECTS: ProjectItem[] = [
       "Conceptual network-isolation blueprint separating a public-subnet gateway from a private-subnet monolith, accompanied by a lightweight JDK HttpServer prototype.",
     priority: "Architecture Study",
     categories: ["Backend / Java"],
-    note: "Early design prototype — public/private subnet VPC architecture documented in README (active rebuild planned)",
+    note: "Minimal JDK HttpServer prototype (compiles & runs on :8080 / :9001) with AWS VPC design documented in README",
     tech: ["Java 17", "JDK HttpServer", "ExecutorService", "Maven", "AWS VPC Design"],
     metrics: [
       { label: "Thread Pool", value: "10 Fixed" },

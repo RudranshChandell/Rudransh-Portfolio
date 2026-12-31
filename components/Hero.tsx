@@ -15,7 +15,7 @@ import GlassCard from "./GlassCard";
 const stats = [
   { value: "8", label: "Code-Verified Repos", sub: "Java · Python · Next.js" },
   { value: "600+", label: "LeetCode Solved", sub: "1511 Rating · 100d Badge" },
-  { value: "39", label: "Automated Tests", sub: "27 pytest · 11 JUnit · 1 Mockito" },
+  { value: "49", label: "Automated Tests", sub: "27 pytest · 22 JUnit/Mockito" },
   { value: "8.20", label: "B.Tech IT CGPA", sub: "NIET · Class of 2027" },
 ];
 
